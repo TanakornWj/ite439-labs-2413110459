@@ -36,19 +36,14 @@ void main() async {
 // ------------------------------------------------------------
 Future<List<String>> fetchProductNames() async {
   // TODO ข้อ 4
-  return [];
+  await Future.delayed(const Duration(seconds: 2));
+  return ['เมาส์ไร้สาย','แล็ปท็อป','คีย์บอร์ด'];
 }
 
 // ------------------------------------------------------------
 // ข้อ 5 — จัดการกรณีโหลดไม่สำเร็จด้วย try / catch  (เหมือน safeFetch() ในสไลด์)
 //
-// ใน try:
-//   - ถ้า shouldFail เป็น true ให้ throw Exception('เครือข่ายขัดข้อง')
-//   - ถ้าไม่ใช่ ให้เรียก fetchProductNames() จากข้อ 4 (อย่าลืม await)
-//     แล้วคืน 'โหลดสำเร็จ: 3 รายการ'  (3 มาจากจำนวนสินค้าที่ได้ ใช้ .length)
-// ใน catch (e):
-//   - คืน 'โหลดไม่สำเร็จ: $e'
-//
+ 
 // ผลที่ควรได้
 //   โหลดสำเร็จ: 3 รายการ
 //   โหลดไม่สำเร็จ: Exception: เครือข่ายขัดข้อง
@@ -56,6 +51,13 @@ Future<List<String>> fetchProductNames() async {
 // ติดเกิน 5 นาที: เปิด L02/README.md หัวข้อ 6 ใช้ prompt ข้อ 5 ถาม AI ให้อธิบาย (ห้ามขอโค้ดทั้งข้อ)
 // ------------------------------------------------------------
 Future<String> safeFetch({required bool shouldFail}) async {
-  // TODO ข้อ 5
-  return '';
+  try{
+    if(shouldFail){
+      throw Exception('เครือข่ายขัดข้อง');
+    }
+    final items = await fetchProductNames();
+    return 'โหลดสำเร็จ: ${items.length} รายการ';
+  }catch(e){
+    return 'โหลดไม่สำเร็จ : $e';
+  }
 }
